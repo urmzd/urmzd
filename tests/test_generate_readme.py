@@ -19,6 +19,12 @@ def repo(name, recent=0, archived=False):
 
 
 class ReadmeTests(unittest.TestCase):
+    def test_compact_profile_matches_readme_without_github_credentials(self):
+        with patch.dict(generator.os.environ, clear=True), patch(
+            "sys.argv", ["generate_readme.py", "--check"]
+        ):
+            generator.main()
+
     def test_featured_projects_survive_inactivity_and_filter_unavailable(self):
         config = dict(name="Example", bio="Tools", exclude=["hidden"],
                       featured=[dict(name=name, pitch="Useful | tool") for name in ["stable", "archived", "hidden", "missing"]],
