@@ -26,6 +26,8 @@ class ReadmeTests(unittest.TestCase):
         config = """layout = "compact"
 login = "example"
 name = "Example"
+greeting = "Hey, I’m Example!"
+intro = "I build software."
 
 [[personal_links]]
 label = "Personal site"
@@ -54,7 +56,10 @@ url = "https://example.com/other"
         result = output.getvalue()
         personal_links = "**[Personal site](https://example.com/) · [Writing](https://example.com/writing)**"
         websites = "[Guide](https://example.com/guide) · [Other site](https://example.com/other)"
-        self.assertIn(f"{personal_links}\n\n{websites}\n\n", result)
+        self.assertIn(
+            f"# Hey, I’m Example!\n\nI build software.\n\n{personal_links}\n\n**Projects**\\\n{websites}\n\n",
+            result,
+        )
         self.assertIn("[GitHub repositories](https://github.com/example?tab=repositories)", result)
         self.assertNotIn("```mermaid", result)
 

@@ -3,6 +3,8 @@
 login = "urmzd"
 layout = "compact"
 name = "Urmzd Mukhammadnaim"
+greeting = "Hey, I’m Urmzd!"
+intro = "I build software and write about AI, engineering, and learning."
 title = "Enabling the next generation of productivity through collaboration between humans and AI."
 bio = "I build and use open-source tools that help people learn, create, and work with AI."
 
@@ -47,11 +49,11 @@ name = "sr"
 pitch = "Version, changelog, and publish releases from conventional commits"
 
 [[personal_links]]
-label = "Personal site"
+label = "Visit my website"
 url = "https://urmzd.com/"
 
 [[personal_links]]
-label = "Writing"
+label = "Read my blog"
 url = "https://urmzd.com/blog"
 
 [[websites]]

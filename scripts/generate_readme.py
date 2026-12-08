@@ -172,16 +172,19 @@ def stale_cards(config: dict, repos: list[dict]) -> list[str]:
 
 def render(config: dict, repos: list[dict]) -> str:
     if config.get("layout") == "compact":
-        out = [f"# {config['name']}", ""]
+        greeting = config.get("greeting", config["name"])
+        out = [f"# {greeting}", ""]
+        if intro := config.get("intro"):
+            out += [intro, ""]
         if personal_links := config.get("personal_links"):
             out += [f"**{inline_links(personal_links)}**", ""]
         if websites := config.get("websites"):
-            out += [inline_links(websites), ""]
+            out += ["**Projects**\\", inline_links(websites), ""]
         repositories = {
             "label": "GitHub repositories",
             "url": f"https://github.com/{config['login']}?tab=repositories",
         }
-        out += [inline_links([*config.get("links", []), repositories]), ""]
+        out += ["**Elsewhere**\\", inline_links([*config.get("links", []), repositories]), ""]
         return "\n".join(out)
 
     excluded = set(config.get("exclude", []))
