@@ -10,7 +10,7 @@ I build and use open-source tools that help people learn, create, and work with 
 mindmap
   root((Start here))
     project_0["humagen: Work with agents"]
-    project_1["saige: Build agents"]
+    project_1["Humagen SDK: Build agents"]
     project_2["openlearn: Learn from first principles"]
     project_3["sr: Automate releases"]
 ```
@@ -18,7 +18,7 @@ mindmap
 ### Projects
 
 - **[humagen](https://github.com/urmzd/humagen)**: A self-hosted workspace where people and AI agents share projects, knowledge, and rules
-- **[saige](https://github.com/urmzd/saige)**: A Go SDK, CLI, and MCP server to build, ground, and evaluate AI agents
+- **[humagen-sdk](https://github.com/urmzd/humagen-sdk)**: A Go SDK, CLI, and MCP server to build, ground, and evaluate AI agents
 - **[openlearn](https://github.com/urmzd/openlearn)**: Free technical books on mathematics, AI, systems, and software, with worked solutions
 - **[sr](https://github.com/urmzd/sr)**: Version, changelog, and publish releases from conventional commits
 

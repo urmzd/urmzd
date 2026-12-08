@@ -82,8 +82,12 @@ def validate_dependencies(config, read_manifest):
                 manifests[evidence] = read_manifest(evidence)
             content = manifests[evidence]
             if evidence.endswith("go.mod"):
-                module = re.escape(f"github.com/{config['login']}/{target}")
-                found = any(re.match(rf"\s*{module}\s+v", line) and "// indirect" not in line
+                modules = [f"github.com/{config['login']}/{target}"]
+                legacy_module = config["projects"][target].get("legacy_go_module")
+                if legacy_module:
+                    modules.append(legacy_module)
+                module_pattern = "|".join(map(re.escape, modules))
+                found = any(re.match(rf"\s*(?:{module_pattern})\s+v", line) and "// indirect" not in line
                             for line in content.splitlines())
             elif evidence.endswith("Cargo.toml"):
                 manifest = tomllib.loads(content)

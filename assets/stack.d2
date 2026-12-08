@@ -1,5 +1,5 @@
 # Generated from profile.toml. Do not edit by hand.
 direction: down
 humagen: "humagen\nHuman and AI workspace" {class: project}
-saige: "saige\nAgent runtime" {class: project}
-humagen -> saige: "agents, messaging, workspaces, durability" {class: dependency}
+humagen_sdk: "humagen-sdk\nAgent runtime" {class: project}
+humagen -> humagen_sdk: "agents, messaging, workspaces, durability" {class: dependency}
