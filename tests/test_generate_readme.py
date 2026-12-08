@@ -27,9 +27,21 @@ class ReadmeTests(unittest.TestCase):
 login = "example"
 name = "Example"
 
-[[websites]]
+[[personal_links]]
 label = "Personal site"
 url = "https://example.com/"
+
+[[personal_links]]
+label = "Writing"
+url = "https://example.com/writing"
+
+[[websites]]
+label = "Guide"
+url = "https://example.com/guide"
+
+[[other_projects]]
+label = "Other site"
+url = "https://example.com/other"
 """
         with (
             patch.object(generator, "CONFIG") as config_file,
@@ -40,7 +52,10 @@ url = "https://example.com/"
             config_file.read_text.return_value = config
             generator.main()
         result = output.getvalue()
-        self.assertIn("[Personal site](https://example.com/)", result)
+        personal_links = "**[Personal site](https://example.com/) · [Writing](https://example.com/writing)**"
+        guide = "- [Guide](https://example.com/guide)"
+        other_projects = "Other projects · [Other site](https://example.com/other)"
+        self.assertIn(f"{personal_links}\n\n{guide}\n\n{other_projects}", result)
         self.assertIn("[GitHub repositories](https://github.com/example?tab=repositories)", result)
         self.assertNotIn("```mermaid", result)
 

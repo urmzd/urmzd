@@ -134,6 +134,10 @@ def link(repo: dict) -> str:
     return f"[{repo['name']}]({repo['url']})"
 
 
+def inline_links(items: list[dict]) -> str:
+    return " · ".join(f"[{item['label']}]({item['url']})" for item in items)
+
+
 def diagram(config: dict, key: str) -> list[str]:
     """Render the same map metadata used to generate the SVG."""
     spec = config.get("diagrams", {}).get(key)
@@ -169,14 +173,23 @@ def stale_cards(config: dict, repos: list[dict]) -> list[str]:
 def render(config: dict, repos: list[dict]) -> str:
     if config.get("layout") == "compact":
         out = [f"# {config['name']}", ""]
-        for site in config.get("websites", []):
+        if personal_links := config.get("personal_links"):
+            out += [f"**{inline_links(personal_links)}**", ""]
+        websites = config.get("websites", [])
+        for site in websites:
             entry = f"- [{site['label']}]({site['url']})"
             if site.get("description"):
                 entry += f" · {site['description']}"
             out.append(entry)
-        connections = [f"[{item['label']}]({item['url']})" for item in config.get("links", [])]
-        connections.append(f"[GitHub repositories](https://github.com/{config['login']}?tab=repositories)")
-        out += ["", " · ".join(connections), ""]
+        if websites:
+            out.append("")
+        if other_projects := config.get("other_projects"):
+            out += [f"Other projects · {inline_links(other_projects)}", ""]
+        repositories = {
+            "label": "GitHub repositories",
+            "url": f"https://github.com/{config['login']}?tab=repositories",
+        }
+        out += [inline_links([*config.get("links", []), repositories]), ""]
         return "\n".join(out)
 
     excluded = set(config.get("exclude", []))

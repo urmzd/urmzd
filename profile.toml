@@ -46,24 +46,13 @@ pitch = "Free technical books on mathematics, AI, systems, and software, with wo
 name = "sr"
 pitch = "Version, changelog, and publish releases from conventional commits"
 
-[[websites]]
+[[personal_links]]
 label = "Personal site"
 url = "https://urmzd.com/"
 
-[[websites]]
+[[personal_links]]
 label = "Writing"
 url = "https://urmzd.com/blog"
-description = "Essays on software, AI, and learning"
-
-[[websites]]
-label = "Humagen"
-url = "https://withhumagen.com/"
-description = "A self-hosted workspace for AI agents"
-
-[[websites]]
-label = "Openlearn"
-url = "https://openlearn.urmzd.com/"
-description = "Free books on computing, mathematics, and engineering"
 
 [[websites]]
 label = "Languide"
@@ -73,6 +62,14 @@ description = "Language guides and study paths"
 [[websites]]
 label = "Project documentation"
 url = "https://docs.urmzd.com/"
+
+[[other_projects]]
+label = "Humagen"
+url = "https://withhumagen.com/"
+
+[[other_projects]]
+label = "Openlearn"
+url = "https://openlearn.urmzd.com/"
 
 [[links]]
 label = "LinkedIn"
