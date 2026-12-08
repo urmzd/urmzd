@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate the profile README from public GitHub data.
+"""Generate the profile README from profile.toml.
 
-The mission, principles and featured tools come from profile.toml. Public
-repository data keeps the expandable project directory current.
+The compact layout lists curated websites and links. The expanded layout
+also uses public GitHub data and requires GH_TOKEN or GITHUB_TOKEN.
 
-Usage: GH_TOKEN=... python3 scripts/generate_readme.py [--check | --preview]
+Usage: python3 scripts/generate_readme.py [--check | --preview]
 """
 
 from __future__ import annotations
@@ -134,6 +134,10 @@ def link(repo: dict) -> str:
     return f"[{repo['name']}]({repo['url']})"
 
 
+def inline_links(items: list[dict]) -> str:
+    return " · ".join(f"[{item['label']}]({item['url']})" for item in items)
+
+
 def diagram(config: dict, key: str) -> list[str]:
     """Render the same map metadata used to generate the SVG."""
     spec = config.get("diagrams", {}).get(key)
@@ -167,26 +171,24 @@ def stale_cards(config: dict, repos: list[dict]) -> list[str]:
 
 
 def render(config: dict, repos: list[dict]) -> str:
+    if config.get("layout") == "compact":
+        greeting = config.get("greeting", config["name"])
+        out = [f"# {greeting}", ""]
+        if intro := config.get("intro"):
+            out += [intro, ""]
+        if personal_links := config.get("personal_links"):
+            out += [f"**{inline_links(personal_links)}**", ""]
+        if websites := config.get("websites"):
+            out += ["**Projects**\\", inline_links(websites), ""]
+        repositories = {
+            "label": "GitHub repositories",
+            "url": f"https://github.com/{config['login']}?tab=repositories",
+        }
+        out += ["**Elsewhere**\\", inline_links([*config.get("links", []), repositories]), ""]
+        return "\n".join(out)
+
     excluded = set(config.get("exclude", []))
     repos = [r for r in repos if not r["isArchived"] and r["name"] not in excluded]
-    if config.get("layout") == "compact":
-        navigation = " · ".join(
-            f'<a href="{html.escape(item["url"], quote=True)}">{html.escape(item["label"])}</a>'
-            for item in config.get("links", [])
-        )
-        out = ['<p align="center">', f"  <samp>{navigation}</samp>", "</p>", "", config["bio"], ""]
-        available = {repo["name"]: repo for repo in repos}
-        featured = [item for item in config.get("featured", []) if item["name"] in available]
-        if featured:
-            out += ["### Find your starting point", "", "```mermaid", "mindmap", "  root((Start here))"]
-            for index, item in enumerate(featured):
-                label = item.get("start", item["name"])
-                out.append(f"    project_{index}[{json.dumps(label)}]")
-            out += ["```", "", "### Projects", ""]
-        for item in featured:
-            out.append(f"- **{link(available[item['name']])}**: {cell(item['pitch'])}")
-        out += ["", f"[More projects](https://github.com/{config['login']}?tab=repositories)", ""]
-        return "\n".join(out)
     ranked = sorted(repos, key=lambda r: (-score(r), r["name"]))
     background = set(config.get("background", []))
     active = [r for r in ranked if commits(r, "recent") > 0 and r["name"] not in background]
@@ -259,14 +261,15 @@ def main() -> None:
     mode.add_argument("--check", action="store_true", help="Exit nonzero if README needs updating")
     mode.add_argument("--preview", action="store_true", help="Print generated Markdown without writing")
     args = parser.parse_args()
-    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-    if not token:
-        raise SystemExit("Set GH_TOKEN or GITHUB_TOKEN.")
     config = tomllib.loads(CONFIG.read_text())
     validate(config)
-    today = dt.datetime.now(dt.timezone.utc).date()
-    repos = fetch_repos(token, config["login"], today)
+    repos = []
     if config.get("layout") != "compact":
+        token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+        if not token:
+            raise SystemExit("Set GH_TOKEN or GITHUB_TOKEN.")
+        today = dt.datetime.now(dt.timezone.utc).date()
+        repos = fetch_repos(token, config["login"], today)
         stale = stale_cards(config, repos)
         if stale:
             raise SystemExit("Maps reference unavailable repositories: " + ", ".join(stale))

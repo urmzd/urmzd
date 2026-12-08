@@ -2,6 +2,8 @@ import importlib.util
 import tempfile
 import sys
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -19,6 +21,48 @@ def repo(name, recent=0, archived=False):
 
 
 class ReadmeTests(unittest.TestCase):
+    def test_compact_profile_lists_websites_without_github_credentials(self):
+        output = StringIO()
+        config = """layout = "compact"
+login = "example"
+name = "Example"
+greeting = "Hey, I’m Example!"
+intro = "I build software."
+
+[[personal_links]]
+label = "Personal site"
+url = "https://example.com/"
+
+[[personal_links]]
+label = "Writing"
+url = "https://example.com/writing"
+
+[[websites]]
+label = "Guide"
+url = "https://example.com/guide"
+
+[[websites]]
+label = "Other site"
+url = "https://example.com/other"
+"""
+        with (
+            patch.object(generator, "CONFIG") as config_file,
+            patch.dict(generator.os.environ, clear=True),
+            patch("sys.argv", ["generate_readme.py", "--preview"]),
+            redirect_stdout(output),
+        ):
+            config_file.read_text.return_value = config
+            generator.main()
+        result = output.getvalue()
+        personal_links = "**[Personal site](https://example.com/) · [Writing](https://example.com/writing)**"
+        websites = "[Guide](https://example.com/guide) · [Other site](https://example.com/other)"
+        self.assertIn(
+            f"# Hey, I’m Example!\n\nI build software.\n\n{personal_links}\n\n**Projects**\\\n{websites}\n\n",
+            result,
+        )
+        self.assertIn("[GitHub repositories](https://github.com/example?tab=repositories)", result)
+        self.assertNotIn("```mermaid", result)
+
     def test_featured_projects_survive_inactivity_and_filter_unavailable(self):
         config = dict(name="Example", bio="Tools", exclude=["hidden"],
                       featured=[dict(name=name, pitch="Useful | tool") for name in ["stable", "archived", "hidden", "missing"]],
