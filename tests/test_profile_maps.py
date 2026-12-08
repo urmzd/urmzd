@@ -37,14 +37,16 @@ class MapTests(unittest.TestCase):
                 validate(config)
 
     def test_archived_and_missing_projects_are_stale(self):
-        repos = [dict(name=name, isArchived=name == "saige") for name in self.config["projects"] if name != "sr"]
-        self.assertEqual(stale_cards(self.config, repos), ["saige", "sr"])
+        repos = [dict(name=name, isArchived=name == "humagen-sdk") for name in self.config["projects"] if name != "sr"]
+        self.assertEqual(stale_cards(self.config, repos), ["humagen-sdk", "sr"])
 
     def test_dependency_removal_blocks_publish(self):
         manifests = {
             "humagen/go.mod": "require (\n github.com/urmzd/saige v1.0.0\n)",
             "linear-gp/crates/lgp/Cargo.toml": '[dependencies]\ngymnasia = { version = "3", optional = true }\n[features]\ngym = ["dep:gymnasia"]',
         }
+        validate_dependencies(self.config, manifests.__getitem__)
+        manifests["humagen/go.mod"] = "require (\n github.com/urmzd/humagen-sdk v1.0.0\n)"
         validate_dependencies(self.config, manifests.__getitem__)
         manifests["humagen/go.mod"] = "module github.com/urmzd/humagen"
         with self.assertRaisesRegex(ValueError, "no longer supported"):
