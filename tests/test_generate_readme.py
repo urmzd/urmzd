@@ -2,6 +2,8 @@ import importlib.util
 import tempfile
 import sys
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -19,11 +21,28 @@ def repo(name, recent=0, archived=False):
 
 
 class ReadmeTests(unittest.TestCase):
-    def test_compact_profile_matches_readme_without_github_credentials(self):
-        with patch.dict(generator.os.environ, clear=True), patch(
-            "sys.argv", ["generate_readme.py", "--check"]
+    def test_compact_profile_lists_websites_without_github_credentials(self):
+        output = StringIO()
+        config = """layout = "compact"
+login = "example"
+name = "Example"
+
+[[websites]]
+label = "Personal site"
+url = "https://example.com/"
+"""
+        with (
+            patch.object(generator, "CONFIG") as config_file,
+            patch.dict(generator.os.environ, clear=True),
+            patch("sys.argv", ["generate_readme.py", "--preview"]),
+            redirect_stdout(output),
         ):
+            config_file.read_text.return_value = config
             generator.main()
+        result = output.getvalue()
+        self.assertIn("[Personal site](https://example.com/)", result)
+        self.assertIn("[GitHub repositories](https://github.com/example?tab=repositories)", result)
+        self.assertNotIn("```mermaid", result)
 
     def test_featured_projects_survive_inactivity_and_filter_unavailable(self):
         config = dict(name="Example", bio="Tools", exclude=["hidden"],
