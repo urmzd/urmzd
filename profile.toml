@@ -55,21 +55,20 @@ label = "Writing"
 url = "https://urmzd.com/blog"
 
 [[websites]]
-label = "Languide"
-url = "https://languide.urmzd.com/"
-description = "Language guides and study paths"
-
-[[websites]]
-label = "Project documentation"
+label = "Project docs"
 url = "https://docs.urmzd.com/"
 
-[[other_projects]]
+[[websites]]
 label = "Humagen"
 url = "https://withhumagen.com/"
 
-[[other_projects]]
+[[websites]]
 label = "Openlearn"
 url = "https://openlearn.urmzd.com/"
+
+[[websites]]
+label = "Languide"
+url = "https://languide.urmzd.com/"
 
 [[links]]
 label = "LinkedIn"

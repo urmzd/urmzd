@@ -39,7 +39,7 @@ url = "https://example.com/writing"
 label = "Guide"
 url = "https://example.com/guide"
 
-[[other_projects]]
+[[websites]]
 label = "Other site"
 url = "https://example.com/other"
 """
@@ -53,9 +53,8 @@ url = "https://example.com/other"
             generator.main()
         result = output.getvalue()
         personal_links = "**[Personal site](https://example.com/) · [Writing](https://example.com/writing)**"
-        guide = "- [Guide](https://example.com/guide)"
-        other_projects = "Other projects · [Other site](https://example.com/other)"
-        self.assertIn(f"{personal_links}\n\n{guide}\n\n{other_projects}", result)
+        websites = "[Guide](https://example.com/guide) · [Other site](https://example.com/other)"
+        self.assertIn(f"{personal_links}\n\n{websites}\n\n", result)
         self.assertIn("[GitHub repositories](https://github.com/example?tab=repositories)", result)
         self.assertNotIn("```mermaid", result)
 

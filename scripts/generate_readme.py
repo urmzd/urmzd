@@ -175,16 +175,8 @@ def render(config: dict, repos: list[dict]) -> str:
         out = [f"# {config['name']}", ""]
         if personal_links := config.get("personal_links"):
             out += [f"**{inline_links(personal_links)}**", ""]
-        websites = config.get("websites", [])
-        for site in websites:
-            entry = f"- [{site['label']}]({site['url']})"
-            if site.get("description"):
-                entry += f" · {site['description']}"
-            out.append(entry)
-        if websites:
-            out.append("")
-        if other_projects := config.get("other_projects"):
-            out += [f"Other projects · {inline_links(other_projects)}", ""]
+        if websites := config.get("websites"):
+            out += [inline_links(websites), ""]
         repositories = {
             "label": "GitHub repositories",
             "url": f"https://github.com/{config['login']}?tab=repositories",
