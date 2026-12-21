@@ -68,10 +68,6 @@ url = "https://withhumagen.com/"
 label = "Openlearn"
 url = "https://openlearn.urmzd.com/"
 
-[[websites]]
-label = "Languide"
-url = "https://languide.urmzd.com/"
-
 [[links]]
 label = "LinkedIn"
 badge = "urmzd-0A66C2"
