@@ -57,12 +57,12 @@ label = "Read my blog"
 url = "https://urmzd.com/blog"
 
 [[websites]]
-label = "Docs"
-url = "https://docs.urmzd.com/"
-
-[[websites]]
 label = "Humagen"
 url = "https://withhumagen.com/"
+
+[[websites]]
+label = "Humagen docs"
+url = "https://docs.withhumagen.com/"
 
 [[websites]]
 label = "Openlearn"
